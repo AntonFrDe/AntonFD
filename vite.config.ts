@@ -3,6 +3,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/AntonFD/', // GitHub Pages sert le site sous /<nom-du-repo>/
+  base: process.env.VERCEL ? '/' : '/AntonFD/', // Vercel sert à la racine, GitHub Pages sous /<repo>/
   plugins: [react(), tailwindcss()],
 })
