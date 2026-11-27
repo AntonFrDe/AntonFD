@@ -1,0 +1,178 @@
+/* y2k.css — mini lib Y2K chrome / holographique, fond nuit. 23 composants, 0 dépendance.
+   Les 4 composants dessinés en SVG (17–20) sont définis dans y2k.js.
+   Polices attendues : Archivo (wdth 62–125) + Space Mono, via Google Fonts ; sinon repli système. */
+
+/* 1. Tokens */
+:root {
+  color-scheme: dark;
+  --void: #07060d; --deep: #0f0c1c; --ink: #ebe8f7; --mist: #9791b5;
+  --lilac: #c8b6ff; --violet: #8a68ff; --cyan: #8fe9ff; --peach: #ffd7b0;
+  --line: rgba(206,196,255,.18); --r: 14px;
+  --holo: linear-gradient(115deg, #5f4bff, #a98bff 16%, #ff9fd6 34%, #ffe2a8 50%, #a6f4ff 66%, #7f86ff 82%, #c995ff);
+  --chrome: linear-gradient(180deg, #fff, #dfe1ef 24%, #9a9dbb 44%, #25263b 50%, #5d6082 57%, #d7d9ee 76%, #fafaff 88%, #9fa2c0);
+  --glass: linear-gradient(155deg, rgba(255,255,255,.08), rgba(255,255,255,.015) 45%, rgba(130,100,255,.06));
+  --f-display: "Archivo", "Arial Black", Impact, sans-serif;
+  --f-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 2. Fond nuit + grille */
+.y2k-bg {
+  margin: 0; color: var(--ink); font: 11px/1.5 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  background: radial-gradient(70% 45% at 58% 22%, rgba(120,90,255,.17), transparent 70%),
+    radial-gradient(45% 35% at 92% 92%, rgba(80,120,255,.12), transparent 70%), var(--void);
+}
+.y2k-bg::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(160,140,255,.05) 1px, transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg, rgba(160,140,255,.05) 1px, transparent 1px) 0 0/48px 48px;
+  -webkit-mask: radial-gradient(80% 70% at 50% 40%, #000, transparent); mask: radial-gradient(80% 70% at 50% 40%, #000, transparent); }
+
+/* 3. Texte chrome (une ligne = un <span>) */
+.chrome-text span { display: block; background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.55); filter: drop-shadow(0 2px 0 #14121f) drop-shadow(0 0 20px rgba(150,120,255,.35)); }
+
+/* 4. Panneau verre (+ <header><h2>titre</h2><b>badge</b></header>) */
+.panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 48px -24px rgba(0,0,0,.7); }
+.panel > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel > header :is(h2, h3) { margin: 0; font: 10px/1.2 var(--f-mono); letter-spacing: .14em; }
+.panel > header b { font-weight: 400; font-size: 9px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--mist); }
+
+/* 5. Carte holographique */
+.holo-card { position: relative; overflow: hidden; border-radius: 22px;
+  background: radial-gradient(140% 90% at 10% 115%, transparent 38%, rgba(255,255,255,.9) 44%, rgba(255,240,250,.4) 47%, transparent 55%),
+    radial-gradient(80% 60% at 85% 15%, rgba(255,255,255,.5), transparent 60%),
+    conic-gradient(from 210deg at 35% 65%, #5b3dff, #b07bff, #ff8fcf, #ffd59e, #9ff3ff, #6e8bff, #b98cff, #5b3dff);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), inset 0 0 40px rgba(255,255,255,.25), 0 30px 70px -25px rgba(130,90,255,.65); }
+
+/* 6. Fenêtre verre (+ .win-bar : 3 pastilles) */
+.glass-win { display: flex; flex-direction: column; gap: 16px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 16px;
+  background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(40,30,80,.3));
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 30px 60px -20px rgba(0,0,0,.7); }
+.win-bar { display: flex; align-items: center; gap: 6px; }
+.win-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.win-bar i:nth-child(3) { background: none; border: 1px solid var(--ink); }
+.win-bar svg { margin-left: auto; width: 10px; fill: none; stroke: var(--ink); }
+
+/* 7. Liste de choix (boutons aria-pressed ou liens ; .plain = version texte) */
+.choices { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.choices :is(button, a) { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 12px; cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); text-align: left; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: rgba(255,255,255,.04); transition: background .25s, border-color .25s; }
+.choices :is(button, a) span { opacity: .7; }
+.choices :is(button, a)::after { content: "→"; margin-left: auto; opacity: 0; transition: opacity .25s; }
+.choices :is(button, a):hover, .choices :is(button, a)[aria-pressed="true"] { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.6); }
+.choices :is(button, a):hover::after, .choices :is(button, a)[aria-pressed="true"]::after { opacity: 1; }
+.choices.plain { gap: 2px; }
+.choices.plain button { padding: 2px 0; border: 0; background: none; color: var(--mist); }
+.choices.plain button::after { content: none; }
+.choices.plain button[aria-pressed="true"], .choices.plain button:hover { color: var(--ink); }
+
+/* 8. Index numéroté (nav > ol > li > a > b + span + i) */
+.index { position: relative; display: flex; flex-direction: column; padding: 28px 14px 14px; border: 1px solid var(--line); border-radius: var(--r);
+  background: radial-gradient(120% 50% at 100% 0, rgba(150,110,255,.45), transparent 60%), linear-gradient(180deg, rgba(120,90,255,.18), rgba(255,255,255,.02));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.index ol { flex: 1; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+.index a { height: 100%; display: grid; grid-template-columns: 1fr auto; align-content: end; gap: 4px 8px; padding: 12px 2px;
+  color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); transition: background .3s; }
+.index a:hover { background: linear-gradient(90deg, rgba(160,130,255,.18), transparent); }
+.index b { grid-column: 1 / -1; font: 26px/1 var(--f-mono); letter-spacing: 0;
+  background: linear-gradient(180deg, var(--peach), var(--lilac)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.index span { font-size: 10px; line-height: 1.35; }
+.index i { align-self: end; font-style: normal; color: var(--mist); }
+
+/* 9. Orbe irisé (--n décale la teinte) */
+.orb { display: block; aspect-ratio: 1; border-radius: 50%; transition: transform .3s;
+  background: radial-gradient(circle at 34% 28%, #fff 0 7%, rgba(255,255,255,.35) 18%, transparent 42%),
+    conic-gradient(from calc(var(--n, 0) * 40deg), #8a68ff, #ff9fd6, #ffe2a8, #a6f4ff, #8a68ff);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset -4px -6px 10px rgba(40,20,90,.35); }
+.orb:hover { transform: scale(1.12); }
+
+/* 10. Barre holo + graduations */
+.holo-bar { display: block; height: 14px; border-radius: 3px; background: var(--holo); }
+.ticks { display: block; height: 10px; background: repeating-linear-gradient(90deg, var(--mist) 0 1px, transparent 1px 8px); }
+
+/* 11. Lens flare — style="--x --y --s --c" dans un parent position:relative */
+.flare { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--s, 90px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 4%, var(--c, #8fa6ff) 10%, color-mix(in srgb, var(--c, #8fa6ff) 30%, transparent) 22%, transparent 60%);
+  animation: y2k-twinkle 4s ease-in-out var(--d, 0s) infinite; }
+.flare::before { content: ""; position: absolute; inset: 50% -70% auto; height: 2px; translate: 0 -50%;
+  background: linear-gradient(90deg, transparent, var(--c, #8fa6ff), #fff, var(--c, #8fa6ff), transparent); }
+.flare::after { content: ""; position: absolute; inset: -30% auto -30% 50%; width: 2px; translate: -50% 0;
+  background: linear-gradient(transparent, var(--c, #8fa6ff), #fff, var(--c, #8fa6ff), transparent); }
+
+/* 12. CD holographique (tourne dans un parent .is-playing) */
+.cd { position: relative; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, var(--void) 0 8%, rgba(255,255,255,.8) 8.5% 9.5%, rgba(220,214,245,.9) 10% 15%, rgba(255,255,255,.6) 15.5% 16.5%, transparent 17%),
+    conic-gradient(from 15deg, #d9d4f2, #8f7dff, #ff9fd6, #ffe9b8, #a6f4ff, #dcd8f5, #7f6bff, #ffb0e0, #fff3c9, #9ff0ff, #d9d4f2);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 16px 30px -10px rgba(120,90,255,.6); }
+.cd::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.1) 0 1px, transparent 1px 3px); }
+.is-playing .cd { animation: y2k-spin 2.4s linear infinite; }
+
+/* 13. Piste de lecture (--v = avancement) */
+.track { display: block; height: 2px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.track > i { display: block; height: 100%; width: var(--v, 0%); background: var(--holo); }
+
+/* 14. Bouton icône rond */
+.icon-btn { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.icon-btn:hover { background: rgba(255,255,255,.1); }
+.icon-btn svg { width: 13px; height: 13px; fill: currentColor; }
+
+/* 15. Étiquette live */
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 8px; color: var(--cyan); white-space: nowrap; }
+.tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: y2k-blink 1.4s infinite; }
+
+/* 16. Textures : code-barre, grille de points, barre de pixels, nuancier */
+.barcode { display: block; height: 22px; opacity: .75;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px, var(--ink) 6px 7px, transparent 7px 11px); }
+.dotgrid { display: block; width: 42px; height: 21px; background: radial-gradient(circle, var(--mist) 1px, transparent 1.6px) 0 0/7px 7px; }
+.pixbar { display: block; width: 96px; height: 5px; opacity: .7; background: repeating-linear-gradient(90deg, var(--lilac) 0 6px, transparent 6px 8px); }
+.swatches { display: block; height: 12px; background: linear-gradient(90deg, #4b32c4, #efe8ff);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 12px, transparent 12px 16px); mask: repeating-linear-gradient(90deg, #000 0 12px, transparent 12px 16px); }
+
+/* 17. Étoile chrome — <chrome-star points="4|8" inner="12" holo=".3"> */
+chrome-star { display: block; aspect-ratio: 1; }
+chrome-star svg { width: 100%; height: 100%; overflow: visible; }
+
+/* 18. Sphère filaire — <wire-sphere meridians="8" lat="7" tilt=".22"> (étirable : change l'aspect-ratio) */
+wire-sphere { display: block; aspect-ratio: 1; color: var(--mist); }
+wire-sphere svg { width: 100%; height: 100%; overflow: visible; }
+wire-sphere * { vector-effect: non-scaling-stroke; }
+
+/* 19. Pixel art — <pixel-art art="planet|hourglass|folder|smiley|diamond|zig"> (--px = taille d'un pixel) */
+pixel-art { display: block; width: calc(var(--w, 12) * var(--px, 3.4px)); }
+pixel-art svg { width: 100%; height: auto; }
+
+/* 20. Waveform — <wave-form bars="40"> (s'anime dans un parent .is-playing) */
+wave-form { display: flex; align-items: center; gap: 2px; height: 26px; overflow: hidden; }
+wave-form i { flex: 1; height: var(--h); border-radius: 1px; background: linear-gradient(var(--lilac), var(--violet)); }
+.is-playing wave-form i { animation: y2k-pulse .7s ease-in-out var(--d) infinite alternate; }
+
+/* 21. Puce (techno, catégorie) */
+.chip { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 9px; color: var(--lilac); background: rgba(255,255,255,.04); white-space: nowrap; }
+
+/* 22. Champ de saisie verre (input, textarea) */
+.field { width: 100%; padding: 10px 12px; font: 13px/1.5 var(--f-mono); color: var(--ink); border: 1px solid rgba(255,255,255,.22); border-radius: 10px;
+  background: rgba(8,6,18,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transition: border-color .25s, box-shadow .25s; }
+.field::placeholder { color: var(--mist); opacity: .7; }
+.field:focus { outline: none; border-color: var(--lilac); box-shadow: 0 0 0 3px rgba(200,182,255,.2); }
+textarea.field { resize: vertical; }
+
+/* 23. Bouton chrome (+ .ghost : contour seul) */
+.btn-chrome { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 700 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: #120f22;
+  background: linear-gradient(180deg, #fff, #dcdef0 45%, #a9acc9 53%, #eceaf9); /* chrome adouci : la cassure sombre du --chrome passerait sous le texte */
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 12px 30px -12px rgba(150,120,255,.8); transition: transform .2s, filter .2s; }
+.btn-chrome:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-chrome.ghost { color: var(--ink); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+
+/* Focus, animations */
+.y2k-bg :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+@keyframes y2k-spin { to { rotate: 360deg; } }
+@keyframes y2k-twinkle { 50% { opacity: .75; scale: .9; } }
+@keyframes y2k-pulse { to { transform: scaleY(.35); } }
+@keyframes y2k-blink { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .y2k-bg *, .y2k-bg *::before, .y2k-bg *::after { animation: none !important; transition: none !important; } }
